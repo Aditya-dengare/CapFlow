@@ -107,7 +107,7 @@ export default function ResultsDisplay({ results, isLoading }) {
 
   return (
     <div className="glass-panel" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+      <div className="results-header">
         <h3 style={{ fontSize: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <Sparkles size={18} style={{ color: 'var(--accent-purple)' }} /> Generated Captions
         </h3>
@@ -126,7 +126,7 @@ export default function ResultsDisplay({ results, isLoading }) {
             ⚡ Demo Response
           </span>
         ) : (
-          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+          <span className="results-info">
             <Info size={12} /> Feel free to edit the text directly
           </span>
         )}

@@ -296,21 +296,8 @@ Format instructions:
 
       {/* Demo Mode Alert Banner */}
       {!apiKey && (
-        <div 
-          style={{
-            background: 'rgba(224, 122, 95, 0.08)',
-            border: '1px solid rgba(224, 122, 95, 0.2)',
-            borderRadius: '0.75rem',
-            padding: '0.75rem 1.25rem',
-            marginBottom: '1.5rem',
-            fontSize: '0.9rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.6rem',
-            boxShadow: '0 4px 12px rgba(224, 122, 95, 0.05)'
-          }}
-        >
-          <Sparkles size={16} style={{ color: 'var(--accent-purple)' }} />
+        <div className="demo-banner">
+          <Sparkles size={16} style={{ color: 'var(--accent-purple)', flexShrink: 0 }} />
           <span>
             <strong>Demo Mode Active:</strong> No API key configured. Using pre-configured captions. Please contact the developer to configure the Gemini API Key.
           </span>
@@ -326,21 +313,7 @@ Format instructions:
           </h2>
 
           {errorMsg && (
-            <div 
-              style={{
-                background: 'rgba(239, 68, 68, 0.12)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                borderRadius: '0.75rem',
-                padding: '0.75rem 1rem',
-                marginBottom: '1rem',
-                color: 'rgb(248, 113, 113)',
-                fontSize: '0.85rem',
-                display: 'flex',
-                alignItems: 'start',
-                gap: '0.5rem',
-                lineHeight: '1.4'
-              }}
-            >
+            <div className="error-banner">
               <AlertCircle size={16} style={{ flexShrink: 0, marginTop: '0.1rem' }} />
               <div>{errorMsg}</div>
             </div>

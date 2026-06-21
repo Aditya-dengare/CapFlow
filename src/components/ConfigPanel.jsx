@@ -107,7 +107,7 @@ export default function ConfigPanel({
         <label className="form-label">
           <Compass size={16} /> Target Platform
         </label>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '0.5rem' }}>
+        <div className="platform-grid">
           {platforms.map((p) => {
             const Icon = p.icon;
             const isActive = platform === p.id;
@@ -150,7 +150,7 @@ export default function ConfigPanel({
         <label className="form-label">
           <Wand2 size={16} /> Writing Tone
         </label>
-        <div className="options-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+        <div className="options-grid">
           {tones.map((t) => {
             const Icon = t.icon;
             return (
@@ -178,7 +178,7 @@ export default function ConfigPanel({
         <label className="form-label">
           <FileText size={16} /> Caption Length
         </label>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' }}>
+        <div className="length-grid">
           {lengths.map((l) => (
             <button
               key={l.id}
@@ -197,7 +197,7 @@ export default function ConfigPanel({
       </div>
 
       {/* Toggles */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem', marginTop: '1.5rem' }}>
+      <div className="toggles-grid">
         <div className="switch-control">
           <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <SmilePlus size={14} /> Emojis
@@ -243,7 +243,7 @@ export default function ConfigPanel({
       </div>
 
       {/* Action Buttons: Reset & Submit */}
-      <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem' }}>
+      <div className="actions-container">
         <button
           type="button"
           className="btn-secondary"
