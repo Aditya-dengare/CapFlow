@@ -1,26 +1,22 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Sparkles, Copy, Check, Info, FileText } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Sparkles, Copy, Check, Info } from 'lucide-react';
 
 export default function ResultsDisplay({ results, isLoading }) {
+  const [prevResults, setPrevResults] = useState(null);
   const [activeTab, setActiveTab] = useState('main');
   const [copiedMap, setCopiedMap] = useState({});
   const [editedResults, setEditedResults] = useState({});
   const textareaRef = useRef(null);
 
-  // Sync results when they change
-  useEffect(() => {
-    if (results) {
-      setEditedResults({
-        main: results.main || '',
-        short: results.short || '',
-        story: results.story || ''
-      });
-      // Set to main tab by default when new results arrive
-      setActiveTab('main');
-    } else {
-      setEditedResults({});
-    }
-  }, [results]);
+  if (results !== prevResults) {
+    setPrevResults(results);
+    setEditedResults(results ? {
+      main: results.main || '',
+      short: results.short || '',
+      story: results.story || ''
+    } : {});
+    setActiveTab('main');
+  }
 
   // Auto-resize textarea height to fit content without scrollbars
   useEffect(() => {

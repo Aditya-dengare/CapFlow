@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { History, Sparkles, AlertCircle } from 'lucide-react';
 import DropZone from './components/DropZone';
 import ConfigPanel from './components/ConfigPanel';
@@ -11,9 +11,9 @@ const generateMockResponse = (platform, tone, length, includeEmojis, includeHash
   const platformName = platform.charAt(0).toUpperCase() + platform.slice(1);
   const toneName = tone.charAt(0).toUpperCase() + tone.slice(1);
   
-  let mainText = "";
-  let shortText = "";
-  let storyText = "";
+  let mainText;
+  let shortText;
+  let storyText;
   
   const emojiStr = includeEmojis ? "✨ 📸" : "";
   const hashtagStr = includeHashtags ? `\n\n#${platformName} #${toneName} #VisualContent #CapFlowDemo` : "";
@@ -78,22 +78,20 @@ export default function App() {
 
   // Results & History State
   const [results, setResults] = useState(null);
-  const [history, setHistory] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-
-  // Load history from localStorage on mount
-  useEffect(() => {
+  const [history, setHistory] = useState(() => {
     const savedHistory = localStorage.getItem('capflow_history');
     if (savedHistory) {
       try {
-        setHistory(JSON.parse(savedHistory));
+        return JSON.parse(savedHistory);
       } catch (e) {
         console.error('Failed to parse history from localStorage', e);
       }
     }
-  }, []);
+    return [];
+  });
+  const [isLoading, setIsLoading] = useState(false);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleClearHistory = () => {
     setHistory([]);
@@ -154,7 +152,7 @@ export default function App() {
           const updatedHistory = [newHistoryItem, ...history].slice(0, 20);
           setHistory(updatedHistory);
           localStorage.setItem('capflow_history', JSON.stringify(updatedHistory));
-        } catch (err) {
+        } catch {
           setErrorMsg('An error occurred during mock generation.');
         } finally {
           setIsLoading(false);

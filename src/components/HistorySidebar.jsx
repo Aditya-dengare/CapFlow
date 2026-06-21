@@ -1,4 +1,3 @@
-import React from 'react';
 import { X, History, Trash2, Calendar } from 'lucide-react';
 
 export default function HistorySidebar({ isOpen, onClose, history, onRestore, onClearHistory }) {
@@ -19,7 +18,7 @@ export default function HistorySidebar({ isOpen, onClose, history, onRestore, on
     try {
       const date = new Date(isoString);
       return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' - ' + date.toLocaleDateString([], { month: 'short', day: 'numeric' });
-    } catch (e) {
+    } catch {
       return '';
     }
   };
